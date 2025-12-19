@@ -11,15 +11,27 @@ The study presents a chemometrics and machine-learning framework for the **non-d
 
 ## Repository Structure
 
-│ └─ Summary.xlsx
-│
-├─ plsr_random_split_80_20_repeated.R
-├─ rf_random_split_80_20_repeated.R
-├─ rf_feature_importance.R
-├─ rf_sample_level_LOSO.R
-├─ mlp_random_split_80_20_repeated.R
-└─ README.md
+- **ir_data/**
+  - Input IR spectral dataset and reference CrI values.
 
+- **plsr_random_split_80_20_repeated.R**
+  - PLSR modeling with repeated 80/20 random splits (50 seeds).
+  - Internal 3-fold CV for latent variable optimization.
+
+- **rf_random_split_80_20_repeated.R**
+  - Random Forest regression with repeated 80/20 random splits.
+  - Test-set-based performance evaluation.
+
+- **rf_feature_importance.R**
+  - Feature importance analysis (IncNodePurity) for the selected RF model.
+
+- **rf_sample_level_LOSO.R**
+  - Sample-level leave-one-sample-out validation
+  - Used to evaluate replicate leakage and model robustness.
+
+- **mlp_random_split_80_20_repeated.R**
+  - Multilayer perceptron (ANN) modeling with repeated random splits.
+  - Internal 3-fold cross-validation for hyperparameter tuning.
 
 ### Description of files
 
